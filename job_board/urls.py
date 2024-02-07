@@ -21,5 +21,8 @@ from . import views
 urlpatterns = [
     path('',index),
     path('getroutes/',views.getRoutes),
-    path('users/<int:id>',views.getUser),
+    path('users/',views.getUsers),
+    path('users/<int:pk>',views.getUser),
+    path('adduser/',views.addUser),
+    path('updateuser/<int:pk>',views.updateUser),
 ]

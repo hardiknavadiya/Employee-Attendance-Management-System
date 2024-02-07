@@ -105,6 +105,10 @@ def face_recognize_cps(request):
 
         print(face_names)
         # Display the results
+
+        # Store the user in the database
+        
+
         for (top, right, bottom, left), name in zip(face_locations, face_names):
             # Scale back up face locations since the frame we detected in was scaled to 1/4 size
             top *= 4

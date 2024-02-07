@@ -17,6 +17,8 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from my_app.views import index,about,hello,add,face_recognize_cps,Intrusion
+
+# statically show static files in URLS requests
 from django.conf import settings
 from django.conf.urls.static import static
 
@@ -24,11 +26,11 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     # path('',index),
     path('api/',include('job_board.urls')),
-    # path('about/',about),
-    # path('security/',Intrusion),
-    # path('face/',face_recognize_cps),
-    # path('hello/<str:first_name>/',hello),
-    # path('add/<int:num1>/<int:num2>/',add),
+    path('about/',about),
+    path('security/',Intrusion),
+    path('face/',face_recognize_cps),
+    path('hello/<str:first_name>/',hello),
+    path('add/<int:num1>/<int:num2>/',add),
    
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
  
