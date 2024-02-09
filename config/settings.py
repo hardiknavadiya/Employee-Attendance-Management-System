@@ -25,8 +25,7 @@ SECRET_KEY = 'django-insecure-y)4#5rp(8815#=w7vh04nt6kllo^q*k*+^_60csg(iw6c1mi0@
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
-
+ALLOWED_HOSTS = ['*']
 
 # Application definition
 
@@ -39,16 +38,19 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
      # 3rd Party Apps
     'rest_framework',
+    "corsheaders",
     #my apps
     'my_app',
     'channels',
     'job_board',
-    "corsheaders",
 ]
+
 
 MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",
+ 
     "django.middleware.common.CommonMiddleware",
+     
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -145,4 +147,4 @@ MEDIA_URL = '/media/'
 #static folder
 
 
-CORS_ALLOW_ALL_ORIGINS: True
+CORS_ALLOW_ALL_ORIGINS = True

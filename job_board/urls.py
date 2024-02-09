@@ -25,4 +25,8 @@ urlpatterns = [
     path('users/<int:pk>',views.getUser),
     path('adduser/',views.addUser),
     path('updateuser/<int:pk>',views.updateUser),
+    path('attendance/<int:pk>',views.attendance),
+    path('getattendance/',views.getattendance),
+    path('facerecognition/',views.face_recognize_cps),
+    path('stream/',views.stream_data)
 ]

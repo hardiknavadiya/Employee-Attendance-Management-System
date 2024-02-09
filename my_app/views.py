@@ -63,6 +63,7 @@ def face_recognize_cps(request):
     face_locations = []
     face_encodings = []
     face_names = []
+    count = {}
     process_this_frame = True
 
     while True:
@@ -102,8 +103,20 @@ def face_recognize_cps(request):
                 face_names.append(name)
 
         process_this_frame = not process_this_frame
+        # count how many time face was recognized in few seconds
+        for name in face_names:
+            if name not in count:
+                count[name] = 0
+                # find id of the face 
+                # user = Employee.objects.filter(name=name)
+                # save attendance in db
+                print('saving',name)
+                
+            count[name] += 1
+        
+        
 
-        print(face_names)
+        # print(count)
         # Display the results
 
         # Store the user in the database
