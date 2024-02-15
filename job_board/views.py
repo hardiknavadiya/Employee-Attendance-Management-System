@@ -106,14 +106,14 @@ def updateUser(request,pk):
         return Response(status=status.HTTP_404_NOT_FOUND)
     if request.method == 'PUT':
         # this data needs to be serialized
+        serializer = EmployeeSerializer(user,data=request.data)
         if serializer.is_valid():
-            serializer = EmployeeSerializer(user,data=request.data)
             print('success')
             serializer.save()   
         else:
             print('error in data')
             print(serializer.data)
-        return Response(serializer.data, status = status.HTTP_203_ACCEPTED)
+        return Response(serializer.data, status = status.HTTP_201_CREATED)
     if request.method == 'DELETE':
         serializer = EmployeeSerializer(user)
         print(serializer.data)
