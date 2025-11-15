@@ -28,5 +28,6 @@ urlpatterns = [
     path('attendance/<int:pk>',views.attendance),
     path('getattendance/',views.getattendance),
     path('facerecognition/',views.face_recognize_cps),
-    path('stream/',views.stream_data)
+    path('stream/',views.stream_data),
+    path('senddata/',views.sendData)
 ]

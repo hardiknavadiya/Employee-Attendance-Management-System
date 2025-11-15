@@ -11,11 +11,60 @@ import cv2
 import numpy as np
 
 
+
+import requests
+
+flask_url = 'http://192.168.2.42:5000'
+
+@api_view(['GET'])
+def sendData(request):
+    flask_url = 'http://192.168.2.42:5000'
+
+    # Make a POST request to a Flask route
+    data = {
+        'id': '1',
+        'name': 'Hardik'
+    }
+    response = requests.post(flask_url + '/your', json=data)
+    # Access response data
+    if response.status_code == 200:
+        # data = response.json()  # Assuming the response is JSON
+        # Do something with the data
+        print(str(data))
+        message = 'Data sent '+ str(data)
+        return HttpResponse(message)
+    else:
+        print("Request failed with status code:", response.status_code)
+        return HttpResponse('Request failed', status=status.HTTP_400_BAD_REQUEST)
+
+    # Assuming your Flask app is running on localhost at port 5000
+
+
+def sendRequest(name, id):
+    # Make a POST request to a Flask route
+    data = {
+        'id': name,
+        'name': id
+    }
+    response = requests.post(flask_url + '/your', json=data)
+    # Access response data
+    if response.status_code == 200:
+        # data = response.json()  # Assuming the response is JSON
+        # Do something with the data
+        print(str(data))
+        message = 'Data sent '+ str(data)
+        print(message)
+        # return HttpResponse(message)
+    else:
+        print("Request failed with status code:", response.status_code)
+        # return HttpResponse('Request failed', status=status.HTTP_400_BAD_REQUEST)
+
+
 from .serializer import EmployeeSerializer,AttendanceSerializer
 
 # import the model
 from .models import Employee,Attendance
-
+streaming_url = 'http://192.168.2.42:5000/video'
 
 # Create your views here.
 @api_view(['GET'])
@@ -316,6 +365,7 @@ def face_recognize_cps(request):
                     # If the data is valid, save the serializer to create a new Attendance record
                     serializer.save()
                     data = 'saved the user into database'+ str(serializer.data)
+                    sendRequest(user.name, user.id)
                     print('saved the user into database',serializer.data)
                     # return Response(serializer.data, status = status.HTTP_201_CREATED)
                 else:

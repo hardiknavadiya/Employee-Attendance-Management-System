@@ -3,6 +3,8 @@ import face_recognition
 import cv2
 import numpy as np
 
+# streaming_url = 'http://172.17.45.90:5000/camera'
+streaming_url = 'http://192.168.2.42:5000/video'
 
 # Create your views here.
 def index(request):
@@ -31,7 +33,7 @@ def face_recognize_cps(request):
     # specific demo. If you have trouble installing it, try any of the other demos that don't require it instead.
 
     # Get a reference to webcam #0 (the default one)
-    video_capture = cv2.VideoCapture(0)
+    video_capture = cv2.VideoCapture(streaming_url)
     print('capturing')
 
 
